@@ -1,0 +1,15 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Paprika database exports (ignore locally placed database files)
+*.paprikarecipes
+
+# Local configuration overrides (if any)
+local_config.py
