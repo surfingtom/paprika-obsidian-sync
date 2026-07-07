@@ -1,9 +1,9 @@
 # Paprika & Obsidian Recipe Sync Tooling
 
-[![Python 3](https://img.shields.shields.shields.io/badge/python-3-blue.svg)](https://www.python.org/)
-[![Obsidian](https://img.shields.shields.shields.io/badge/Obsidian-v1.0+-purple.svg)](https://obsidian.md/)
-[![Paprika](https://img.shields.shields.shields.io/badge/Paprika-Recipe%20Manager-orange.svg)](https://www.paprikaapp.com/)
-[![License: MIT](https://img.shields.shields.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3](https://img.shields.io/badge/python-3-blue.svg)](https://www.python.org/)
+[![Obsidian](https://img.shields.io/badge/Obsidian-v1.0+-purple.svg)](https://obsidian.md/)
+[![Paprika](https://img.shields.io/badge/Paprika-Recipe%20Manager-orange.svg)](https://www.paprikaapp.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A lightweight collection of Python utilities designed to import, export, and sync recipes between **Obsidian** (Markdown notes) and **Paprika Recipe Manager** (`.paprikarecipes` database format). 
 
