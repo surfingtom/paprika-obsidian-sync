@@ -11,5 +11,6 @@ Thumbs.db
 # Paprika database exports (ignore locally placed database files)
 *.paprikarecipes
 
-# Local configuration overrides (if any)
+# Local configuration overrides (git ignores personal path config)
+config.json
 local_config.py

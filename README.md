@@ -30,14 +30,22 @@ This sync utility bridges the gap between Obsidian's powerful knowledge-base str
 Both scripts use Python's standard libraries (`os`, `json`, `zipfile`, `gzip`, `base64`, `pathlib`, `re`, `urllib.parse`, `datetime`, `uuid`, `hashlib`), meaning **no external libraries are required** (no `pip install`).
 
 ### 1. Configure File Paths
-Open both `import_paprika.py` and `export_paprika.py` and edit the directory paths at the top of the files to match your system:
-```python
-# Configure paths
-VAULT_DIR = Path("/Users/thomasbartlett/Documents/Toms vault")
-RECIPE_DIR = VAULT_DIR / "Personal/Recipes"
-ATTACHMENT_DIR = VAULT_DIR / "Images & Attachments"
-EXPORT_PATH = Path.home() / "Desktop/obsidian_recipes.paprikarecipes"
-```
+The scripts look for a `config.json` file in the same directory to load your custom paths. This config file is listed in `.gitignore` so your personal directory paths are never committed to git.
+
+To set it up:
+1. Copy the example configuration:
+   ```bash
+   cp config.json.example config.json
+   ```
+2. Open `config.json` and customize the paths to match your system:
+   ```json
+   {
+     "vault_dir": "~/Documents/MyObsidianVault",
+     "recipe_dir": "Recipes",
+     "attachment_dir": "Attachments",
+     "export_path": "~/Desktop/obsidian_recipes.paprikarecipes"
+   }
+   ```
 
 ---
 

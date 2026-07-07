@@ -10,11 +10,28 @@ from datetime import datetime
 import uuid
 import hashlib
 
-# Configure paths
-VAULT_DIR = Path("/Users/thomasbartlett/Documents/Toms vault")
-RECIPE_DIR = VAULT_DIR / "Personal/Recipes"
-ATTACHMENT_DIR = VAULT_DIR / "Images & Attachments"
+# Default configuration (fallback values)
+VAULT_DIR = Path.home() / "Documents/RecipesVault"
+RECIPE_DIR = VAULT_DIR / "Recipes"
+ATTACHMENT_DIR = VAULT_DIR / "Attachments"
 EXPORT_PATH = Path.home() / "Desktop/obsidian_recipes.paprikarecipes"
+
+# Load local configuration if config.json exists
+CONFIG_FILE = Path(__file__).parent / "config.json"
+if CONFIG_FILE.exists():
+    try:
+        with open(CONFIG_FILE, 'r', encoding='utf-8') as f:
+            config = json.load(f)
+        if "vault_dir" in config:
+            VAULT_DIR = Path(os.path.expanduser(config["vault_dir"]))
+        if "recipe_dir" in config:
+            RECIPE_DIR = VAULT_DIR / config["recipe_dir"]
+        if "attachment_dir" in config:
+            ATTACHMENT_DIR = VAULT_DIR / config["attachment_dir"]
+        if "export_path" in config:
+            EXPORT_PATH = Path(os.path.expanduser(config["export_path"]))
+    except Exception as e:
+        print(f"Warning: Failed to load config.json, using defaults: {e}")
 
 def extract_section(content, heading_name):
     # Regex to capture everything under a heading up to the next markdown heading of level 1 or 2 (stops at # or ## followed by space)
